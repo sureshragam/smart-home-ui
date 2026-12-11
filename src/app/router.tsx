@@ -17,6 +17,10 @@ import ProtectedRoute from "../routes/ProtectedRoute";
 import PublicRoute from "../routes/PublicRoute";
 import DisplayPage from "../pages/Display";
 import MonitoringPage from "../pages/Monitoring";
+import InventoryPage from "../pages/Inventory";
+import ComponentsPage from "../pages/Inventory/ComponentsPage";
+import PurchasesPage from "../pages/Inventory/PurchasesPage";
+import MovementsPage from "../pages/Inventory/MovementsPage";
 
 const router = createHashRouter([
 	// Public Routes
@@ -67,6 +71,22 @@ const router = createHashRouter([
 								element: <DeviceDetailsPage />,
 							},
 						],
+					},
+					{
+						path: "inventory",
+						element: <InventoryPage />,
+					},
+					{
+						path: "inventory/components",
+						element: <ComponentsPage />,
+					},
+					{
+						path: "inventory/purchases",
+						element: <PurchasesPage />,
+					},
+					{
+						path: "inventory/movements",
+						element: <MovementsPage />,
 					},
 					{
 						path: "analytics",

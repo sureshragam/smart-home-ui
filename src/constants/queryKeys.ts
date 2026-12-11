@@ -1,4 +1,9 @@
 export const QUERY_KEYS = {
+	inventory: ["inventory"] as const,
+	inventoryComponents: ["inventory", "components"] as const,
+	inventoryLowStock: ["inventory", "low-stock"] as const,
+	inventoryPurchases: ["inventory", "purchases"] as const,
+	inventoryMovements: ["inventory", "movements"] as const,
 	dashboard: ["dashboard"] as const,
 	devices: ["devices"] as const,
 	activities: ["activities"] as const,

@@ -4,6 +4,7 @@ import AutoModeRoundedIcon from "@mui/icons-material/AutoModeRounded";
 import AnalyticsRoundedIcon from "@mui/icons-material/AnalyticsRounded";
 import SettingsRoundedIcon from "@mui/icons-material/SettingsRounded";
 import MonitorHeartRoundedIcon from "@mui/icons-material/MonitorHeartRounded";
+import Inventory2RoundedIcon from "@mui/icons-material/Inventory2Rounded";
 
 import type { NavigationItem } from "../types/navigation";
 
@@ -22,6 +23,11 @@ export const navLinks: NavigationItem[] = [
 		label: "Automations",
 		path: "/automations",
 		icon: AutoModeRoundedIcon,
+	},
+	{
+		label: "Inventory",
+		path: "/inventory",
+		icon: Inventory2RoundedIcon,
 	},
 	{
 		label: "Analytics",
