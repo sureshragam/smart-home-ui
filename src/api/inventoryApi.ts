@@ -49,6 +49,11 @@ export const getPurchases = async (): Promise<PurchaseResponse[]> => {
   return data;
 };
 
+export const getStores = async (): Promise<string[]> => {
+  const { data } = await api.get<string[]>("/inventory/purchases/stores");
+  return data;
+};
+
 export const getPurchase = async (id: number): Promise<PurchaseResponse> => {
   const { data } = await api.get<PurchaseResponse>(`/inventory/purchases/${id}`);
   return data;

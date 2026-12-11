@@ -28,6 +28,7 @@ import PageHeader from "../../components/common/PageHeader";
 import {
 	useComponentsData,
 	usePurchasesData,
+	useStoresData,
 } from "../../hooks/useInventoryData";
 import { useInventoryMutations } from "../../hooks/useInventoryMutations";
 import type {
@@ -63,12 +64,15 @@ const PurchasesPage = () => {
 		isLoading: purchasesLoading,
 		isError,
 	} = usePurchasesData();
+	const { data: stores = [] } = useStoresData();
 	const { createPurchaseMutation, completePurchaseMutation } =
 		useInventoryMutations();
 
 	const [dialogOpen, setDialogOpen] = useState(false);
 	const [purchaseDate, setPurchaseDate] = useState(today());
-	const [vendor, setVendor] = useState("");
+	const [storeSelection, setStoreSelection] = useState("");
+	const [newStoreName, setNewStoreName] = useState("");
+	const [isOtherStore, setIsOtherStore] = useState(false);
 	const [orderReference, setOrderReference] = useState("");
 	const [notes, setNotes] = useState("");
 	const [items, setItems] = useState<PurchaseLine[]>([newLine()]);
@@ -84,7 +88,9 @@ const PurchasesPage = () => {
 
 	const openDialog = () => {
 		setPurchaseDate(today());
-		setVendor("");
+		setStoreSelection("");
+		setNewStoreName("");
+		setIsOtherStore(false);
 		setOrderReference("");
 		setNotes("");
 		setItems([newLine(activeComponents[0]?.id ?? 0)]);
@@ -123,7 +129,7 @@ const PurchasesPage = () => {
 
 		const request: CreatePurchaseRequest = {
 			purchaseDate,
-			vendor: vendor.trim() || undefined,
+			vendor: (isOtherStore ? newStoreName : storeSelection).trim() || undefined,
 			orderReference: orderReference.trim() || undefined,
 			notes: notes.trim() || undefined,
 			items: items.map((item) => ({
@@ -237,7 +243,7 @@ const PurchasesPage = () => {
 							<TableHead>
 								<TableRow>
 									<TableCell>Date</TableCell>
-									<TableCell>Vendor</TableCell>
+									<TableCell>Store</TableCell>
 									<TableCell>Items</TableCell>
 									<TableCell>Amount</TableCell>
 									<TableCell>Status</TableCell>
@@ -337,11 +343,43 @@ const PurchasesPage = () => {
 								slotProps={{ inputLabel: { shrink: true } }}
 							/>
 							<TextField
-								label="Vendor / Store"
+								select
+								label="Store"
 								fullWidth
-								value={vendor}
-								onChange={(event) => setVendor(event.target.value)}
-							/>
+								value={isOtherStore ? "__other__" : storeSelection}
+								onChange={(event) => {
+									const value = event.target.value;
+									setIsOtherStore(value === "__other__");
+									setStoreSelection(value === "__other__" ? "" : value);
+									setNewStoreName("");
+								}}
+							>
+								{Array.from(
+									new Map(
+										stores
+										.map((store) => store.trim())
+										.filter(Boolean)
+										.map((store) => [store.toLocaleLowerCase(), store]),
+									).values(),
+								)
+								.sort((a, b) => a.localeCompare(b))
+								.map((store) => (
+									<MenuItem key={store} value={store}>
+										{store}
+									</MenuItem>
+								))}
+								<MenuItem value="__other__">Other / Add new store</MenuItem>
+							</TextField>
+							{isOtherStore && (
+								<TextField
+									label="New store name"
+									fullWidth
+									required
+									autoFocus
+									value={newStoreName}
+									onChange={(event) => setNewStoreName(event.target.value)}
+								/>
+							)}
 							<TextField
 								label="Order reference"
 								fullWidth

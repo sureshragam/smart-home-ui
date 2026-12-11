@@ -5,6 +5,7 @@ import {
   getMovementsByComponent,
   getMovementsByProject,
   getPurchases,
+  getStores,
 } from "../api/inventoryApi";
 import { QUERY_KEYS } from "../constants/queryKeys";
 
@@ -24,6 +25,12 @@ export const usePurchasesData = () =>
   useQuery({
     queryKey: QUERY_KEYS.inventoryPurchases,
     queryFn: getPurchases,
+  });
+
+export const useStoresData = () =>
+  useQuery({
+    queryKey: QUERY_KEYS.inventoryStores,
+    queryFn: getStores,
   });
 
 export const useComponentMovements = (componentId: number) =>
